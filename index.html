@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Chá Revelação - O Jogo! 👶</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #0a0a1a;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 100vh;
+      font-family: 'Press Start 2P', monospace;
+      overflow: hidden;
+    }
+    #game-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+    }
+    canvas {
+      border: 4px solid #fff;
+      box-shadow: 0 0 40px rgba(255,200,0,0.4), 0 0 80px rgba(255,100,200,0.2);
+      display: block;
+      max-width: 95vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      background: #000;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #hint {
+      color: #aaa; font-size: 10px; margin-top: 15px;
+      font-family: 'Press Start 2P', monospace;
+      text-align: center;
+    }
+    #fs-btn {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid #fff;
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      z-index: 100;
+    }
+    #fs-btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Fullscreen adjustments */
+    #game-container:fullscreen {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #game-container:fullscreen canvas {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      border: none;
+      box-shadow: none;
+    }
+    #game-container:fullscreen #hint, 
+    #game-container:fullscreen #fs-btn {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="c" width="800" height="500"></canvas>
+    <div id="hint">Setas/WASD = mover &nbsp;|&nbsp; Espaço/Cima = pular</div>
+    <button id="fs-btn" onclick="window.toggleFullScreen()">TELA CHEIA [G]</button>
+  </div>
+
+  <script>
+    window.toggleFullScreen = function() {
+      const elem = document.getElementById('game-container');
+      const fs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+
+      if (!fs) {
+        const requestFS = elem.requestFullscreen || elem.mozRequestFullScreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+        if (requestFS) {
+          requestFS.call(elem).catch(err => {
+            console.error("Erro ao entrar em tela cheia:", err);
+          });
+        }
+      } else {
+        const exitFS = document.exitFullscreen || document.mozCancelFullScreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exitFS) exitFS.call(document);
+      }
+    };
+  </script>
+  <script src="audio.js"></script>
+  <script src="level.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

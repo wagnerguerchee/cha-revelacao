@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  cha-revelacao:
+    build: .
+    container_name: jogo_cha_revelacao
+    ports:
+      - "8080:80"
+    restart: always
