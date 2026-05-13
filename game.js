@@ -2,6 +2,7 @@
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
+console.log("🎮 Chá Revelação v2.0 - Sistema de Times Carregado!");
 
 // === PERSONALIZE AQUI ===
 const TEXTO_INICIAL = 'CHÁ REVELAÇÃO'; 
@@ -25,7 +26,14 @@ const TEAMS = {
   gremio:    { name: 'Gremista', colors: { shirt: '#1e88e5', shorts: '#000000', hat: '#1976d2', socks: '#1e88e5' } },
   inter:     { name: 'Colorado', colors: { shirt: '#e53935', shorts: '#ffffff', hat: '#c62828', socks: '#e53935' } },
   corinthians:{ name: 'Corinthiano', colors: { shirt: '#ffffff', shorts: '#000000', hat: '#111111', socks: '#ffffff' } },
-  saopaulo:  { name: 'São Paulino', colors: { shirt: '#ffffff', shorts: '#ffffff', hat: '#c62828', socks: '#000000' } }
+  saopaulo:  { name: 'São Paulino', colors: { shirt: '#ffffff', shorts: '#ffffff', hat: '#c62828', socks: '#000000' } },
+  santos:    { name: 'Santista', colors: { shirt: '#ffffff', shorts: '#ffffff', hat: '#000000', socks: '#ffffff' } },
+  cruzeiro:  { name: 'Cruzeirense', colors: { shirt: '#1565c0', shorts: '#ffffff', hat: '#0d47a1', socks: '#1565c0' } },
+  atleticomg:{ name: 'Atleticano (Galo)', colors: { shirt: '#111111', shorts: '#000000', hat: '#ffffff', socks: '#111111' } },
+  vasco:     { name: 'Vascaíno', colors: { shirt: '#000000', shorts: '#ffffff', hat: '#d32f2f', socks: '#000000' } },
+  botafogo:  { name: 'Botafoguense', colors: { shirt: '#111111', shorts: '#000000', hat: '#000000', socks: '#ffffff' } },
+  bahia:     { name: 'Baiano', colors: { shirt: '#1565c0', shorts: '#ffffff', hat: '#d32f2f', socks: '#ffffff' } },
+  fortaleza: { name: 'Fortalezense', colors: { shirt: '#d32f2f', shorts: '#ffffff', hat: '#1565c0', socks: '#ffffff' } }
 };
 const teamKeys = Object.keys(TEAMS);
 let selectedTeamIndex = 0;
@@ -444,10 +452,10 @@ function draw() {
   ctx.globalAlpha = 1;
 
   // Player
-  if (state !== 'START' || (state === 'START' && selectionStep === 'TEAM')) {
+  if (state !== 'START' || (state === 'START')) {
     ctx.save();
     const drawX = state === 'START' ? W/2 : player.x + player.w/2;
-    const drawY = state === 'START' ? H/2 + 20 : player.y + player.h/2;
+    const drawY = state === 'START' ? H/2 + 70 : player.y + player.h/2;
     ctx.translate(drawX, drawY);
     ctx.scale(player.dir, 1);
     
